@@ -1,0 +1,37 @@
+{
+  "name": "@code/core",
+  "version": "1.0.0",
+  "description": "AI coding assistant business logic (platform-agnostic)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "clean": "find . -name '*.js' -not -path './node_modules/*' -not -path './packages/*' -delete && find . -name '*.d.ts' -not -path './node_modules/*' -not -path './packages/*' -delete && find . -name '*.js.map' -not -path './node_modules/*' -not -path './packages/*' -delete",
+    "test": "mocha 'tests/**/*.test.js' --timeout 10000",
+    "test:watch": "mocha 'tests/**/*.test.js' --timeout 10000 --watch"
+  },
+  "exports": {
+    "./handlers/*": "./handlers/*",
+    "./services/*": "./services/*",
+    "./models/*": "./models/*",
+    "./tools/*": "./tools/*",
+    "./types/*": "./types/*",
+    "./utils/*": "./utils/*"
+  },
+  "author": "lama.one Team",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@lama/core": "file:../lama.core",
+    "@refinio/one.core": "file:../packages/one.core",
+    "@refinio/one.models": "file:../packages/one.models",
+    "micromatch": "^4.0.8",
+    "diff": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^6.0.0",
+    "@types/micromatch": "^4.0.9",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  }
+}
